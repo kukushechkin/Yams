@@ -37,3 +37,18 @@ jobs:
       - run: swift --version
       - run: YAMS_DEFAULT_ENCODING=UTF16 swift test --parallel
       - run: YAMS_DEFAULT_ENCODING=UTF8 swift test --parallel
+
+  Windows_Nightly:
+    name: Windows with Swift development snapshot
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6.0.2
+      - uses: SwiftyLab/setup-swift@v1.14.0
+        with:
+          swift-version: latest
+          development: true
+      - run: swift --version
+      - name: Build
+        run: swift build -v
+      - name: Test
+        run: swift test -v
